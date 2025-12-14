@@ -1,0 +1,11 @@
+[Unit]
+Description=Pulse Guardian Service
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/pulse_guardian
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

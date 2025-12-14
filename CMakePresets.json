@@ -1,0 +1,114 @@
+{
+  "version": 3,
+  "cmakeMinimumRequired": { "major": 3, "minor": 19, "patch": 0 },
+  "configurePresets": [
+    {
+      "name": "wsl-debug",
+      "displayName": "WSL Ubuntu - Debug",
+      "description": "Configure for WSL (Ubuntu) using Unix Makefiles and Debug build",
+      "generator": "Unix Makefiles",
+      "binaryDir": "${sourceDir}/build/wsl/debug",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
+      }
+    },
+    {
+      "name": "wsl-release",
+      "displayName": "WSL Ubuntu - Release",
+      "description": "Configure for WSL (Ubuntu) using Unix Makefiles and Release build",
+      "generator": "Unix Makefiles",
+      "binaryDir": "${sourceDir}/build/wsl/release",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
+      }
+    },
+    {
+      "name": "rpi-armhf-release",
+      "displayName": "Raspberry Pi (armhf) - Release",
+      "description": "Cross-configure for Raspberry Pi (armhf) using the provided toolchain file",
+      "generator": "Unix Makefiles",
+      "binaryDir": "${sourceDir}/build/rpi/armhf",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_TOOLCHAIN_FILE": "${sourceDir}/cmake/toolchains/rpi_toolchain.cmake",
+        "RPI_ARCH": "armhf",
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
+      }
+    },
+    {
+      "name": "rpi-aarch64-release",
+      "displayName": "Raspberry Pi (aarch64) - Release",
+      "description": "Cross-configure for Raspberry Pi (aarch64) using the provided toolchain file",
+      "generator": "Unix Makefiles",
+      "binaryDir": "${sourceDir}/build/rpi/aarch64",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_TOOLCHAIN_FILE": "${sourceDir}/cmake/toolchains/rpi_toolchain.cmake",
+        "RPI_ARCH": "aarch64",
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
+      }
+    },
+    {
+      "name": "rpi-armhf-release-sysroot",
+      "displayName": "Raspberry Pi (armhf) - Release (with RPI_SYSROOT)",
+      "description": "Cross-configure for Raspberry Pi (armhf) using the toolchain file and a sysroot. Replace RPI_SYSROOT with your sysroot path.",
+      "generator": "Unix Makefiles",
+      "binaryDir": "${sourceDir}/build/rpi/armhf_sysroot",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_TOOLCHAIN_FILE": "${sourceDir}/cmake/toolchains/rpi_toolchain.cmake",
+        "RPI_ARCH": "armhf",
+        "RPI_SYSROOT": "/path/to/sysroot",
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
+      }
+    },
+    {
+      "name": "rpi-aarch64-release-sysroot",
+      "displayName": "Raspberry Pi (aarch64) - Release (with RPI_SYSROOT)",
+      "description": "Cross-configure for Raspberry Pi (aarch64) using the toolchain file and a sysroot. Replace RPI_SYSROOT with your sysroot path.",
+      "generator": "Unix Makefiles",
+      "binaryDir": "${sourceDir}/build/rpi/aarch64_sysroot",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_TOOLCHAIN_FILE": "${sourceDir}/cmake/toolchains/rpi_toolchain.cmake",
+        "RPI_ARCH": "aarch64",
+        "RPI_SYSROOT": "/path/to/sysroot",
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "wsl-debug",
+      "configurePreset": "wsl-debug",
+      "jobs": 0
+    },
+    {
+      "name": "wsl-release",
+      "configurePreset": "wsl-release",
+      "jobs": 0
+    },
+    {
+      "name": "rpi-armhf-release",
+      "configurePreset": "rpi-armhf-release",
+      "jobs": 0
+    },
+    {
+      "name": "rpi-aarch64-release",
+      "configurePreset": "rpi-aarch64-release",
+      "jobs": 0
+    },
+    {
+      "name": "rpi-armhf-release-sysroot",
+      "configurePreset": "rpi-armhf-release-sysroot",
+      "jobs": 0
+    },
+    {
+      "name": "rpi-aarch64-release-sysroot",
+      "configurePreset": "rpi-aarch64-release-sysroot",
+      "jobs": 0
+    }
+  ]
+}

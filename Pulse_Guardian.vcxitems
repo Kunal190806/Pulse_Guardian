@@ -1,0 +1,40 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup Label="Globals">
+    <MSBuildAllProjects Condition="'$(MSBuildVersion)' == '' Or '$(MSBuildVersion)' &lt; '16.0'">$(MSBuildAllProjects);$(MSBuildThisFileFullPath)</MSBuildAllProjects>
+    <HasSharedItems>true</HasSharedItems>
+    <ItemsProjectGuid>{eee6e804-2de0-465a-b025-a9e37987b616}</ItemsProjectGuid>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <AdditionalIncludeDirectories>%(AdditionalIncludeDirectories);$(MSBuildThisFileDirectory)</AdditionalIncludeDirectories>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ProjectCapability Include="SourceItemsFromImports" />
+  </ItemGroup>
+  <ItemGroup>
+    <Text Include="$(MSBuildThisFileDirectory)CMakeLists.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="$(MSBuildThisFileDirectory)include\pg\logger.h" />
+    <ClInclude Include="$(MSBuildThisFileDirectory)include\pg\system.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="$(MSBuildThisFileDirectory)src\logger.cpp" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)src\main.cpp" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)src\system.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="$(MSBuildThisFileDirectory).github\workflows\ci.yml" />
+    <None Include="$(MSBuildThisFileDirectory)CMakePresets.json" />
+    <None Include="$(MSBuildThisFileDirectory)cmake\toolchains\rpi_toolchain.cmake" />
+    <None Include="$(MSBuildThisFileDirectory)packaging\pulse_guardian.service" />
+    <None Include="$(MSBuildThisFileDirectory)README_CROSS.md" />
+    <None Include="$(MSBuildThisFileDirectory)scripts\cross\build_rpi.sh" />
+    <None Include="$(MSBuildThisFileDirectory)scripts\cross\sysroot_helper.sh" />
+    <None Include="$(MSBuildThisFileDirectory)scripts\pi\deploy_and_check.sh" />
+    <None Include="$(MSBuildThisFileDirectory)scripts\release\package_tar.sh" />
+    <None Include="$(MSBuildThisFileDirectory)scripts\wsl\build_and_run.sh" />
+  </ItemGroup>
+</Project>
